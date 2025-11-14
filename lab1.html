@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abhishek Singh — Personal Portfolio</title>
+  <!-- Minimal, clear structure-first styling to make the document readable. Remove or replace later. -->
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;line-height:1.5}
+    body{margin:0;padding:0;color:#111}
+    header,main,footer{max-width:900px;margin:1.5rem auto;padding:0 1rem}
+    header{display:flex;align-items:center;justify-content:space-between}
+    nav a{margin-left:1rem;text-decoration:none}
+    h1{margin:.25rem 0}
+    .intro{display:grid;grid-template-columns:1fr;gap:1rem}
+    .skills ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+    .skill{display:flex;justify-content:space-between;align-items:center}
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .card{border:1px solid #ddd;padding:1rem;border-radius:8px}
+    form{display:grid;gap:.5rem}
+    label{font-weight:600;font-size:.9rem}
+    input,textarea,button,select{font:inherit;padding:.5rem;border:1px solid #ccc;border-radius:6px}
+    button{cursor:pointer}
+    footer{font-size:.85rem;color:#555;text-align:center;margin-top:2rem}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Abhishek Singh</h1>
+      <p>Frontend developer in progress — I build clean, accessible web pages.</p>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ABOUT / INTRODUCTION -->
+    <section id="about" class="intro" aria-labelledby="about-heading">
+      <h2 id="about-heading">Introduction</h2>
+      <p>
+        Hello — I'm Abhishek, a self-taught web developer focused on building accessible and responsive user
+        interfaces. I enjoy turning designs into interactive websites and learning modern web tooling.
+      </p>
+      <p>
+        I’m currently practicing HTML, CSS, and JavaScript. When I’m not coding I like reading technical articles
+        and following tutorials to sharpen my skills.
+      </p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Skills</h2>
+      <p>Core technologies and tools I use:</p>
+      <ul>
+        <li class="skill"><span>HTML &amp; Semantic Markup</span><span>Advanced</span></li>
+        <li class="skill"><span>CSS (Flexbox, Grid)</span><span>Intermediate</span></li>
+        <li class="skill"><span>JavaScript (ES6+)</span><span>Intermediate</span></li>
+        <li class="skill"><span>Version control (git)</span><span>Intermediate</span></li>
+        <li class="skill"><span>Responsive design</span><span>Intermediate</span></li>
+      </ul>
+
+      <!-- Optional: add a machine-readable list for resumes or scripts -->
+      <meta name="skills" content="HTML, CSS, JavaScript, Git, Responsive Design">
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <p>Selected projects with short descriptions and links.</p>
+
+      <div class="projects">
+        <article class="card" aria-labelledby="p1-title">
+          <h3 id="p1-title">Portfolio Website (this site)</h3>
+          <p>Simple, semantic HTML structure with a responsive layout. Focus on accessibility and clarity.</p>
+          <p><strong>Tech:</strong> HTML, CSS</p>
+          <p><a href="#contact">View details / contact me</a></p>
+        </article>
+
+        <article class="card" aria-labelledby="p2-title">
+          <h3 id="p2-title">To‑Do App</h3>
+          <p>A small vanilla JavaScript app to add, edit and remove tasks. Persistent using localStorage.</p>
+          <p><strong>Tech:</strong> HTML, CSS, JavaScript</p>
+          <p><a href="#">Live demo</a> | <a href="#">Source</a></p>
+        </article>
+
+        <article class="card" aria-labelledby="p3-title">
+          <h3 id="p3-title">CSS Gallery</h3>
+          <p>A gallery demonstrating layout experiments using Grid and Flexbox — great for learning layouts.</p>
+          <p><strong>Tech:</strong> CSS Grid, Flexbox</p>
+          <p><a href="#">Live demo</a> | <a href="#">Source</a></p>
+        </article>
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p>Use this form to get in touch. For testing locally you can set the form's <code>action</code> to
+        a server endpoint or use a service like Formspree / Netlify Forms.</p>
+
+      <form id="contact-form" method="post" action="#" novalidate>
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required aria-required="true">
+        </div>
+
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required aria-required="true">
+        </div>
+
+        <div>
+          <label for="reason">Reason</label>
+          <select id="reason" name="reason">
+            <option value="project">Project inquiry</option>
+            <option value="job">Job opportunity</option>
+            <option value="other" selected>Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" placeholder="Tell me about your project or question" required></textarea>
+        </div>
+
+        <div>
+          <button type="submit">Send message</button>
+        </div>
+      </form>
+
+      <!-- Small script to show basic client-side validation feedback -->
+      <script>
+        (function(){
+          const form = document.getElementById('contact-form');
+          form.addEventListener('submit', function(e){
+            if(!form.checkValidity()){
+              e.preventDefault();
+              alert('Please fill out all required fields correctly.');
+            }
+            // else: normally the form would be submitted to the server (action attribute)
+          });
+        })();
+      </script>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Tips: run your file through <a href="https://validator.w3.org/" target="_blank" rel="noopener">validator.w3.org</a> to check HTML, and search YouTube for "HTML basics for absolute beginners" to learn more.</p>
+    <p>&copy; <span id="year">2025</span> Abhishek Singh — Built with focus on structure first.</p>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
